@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173c32">
+<title>宴会仕込みナビ｜仕込み量・発注締切</title>
+<style>
+:root{--ink:#1e3029;--muted:#718078;--paper:#f5f6f1;--card:#fff;--green:#1e5947;--lime:#dce9a9;--line:#e6eae3;--orange:#c56b38;--shadow:0 12px 32px #243b2c0d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.6}button,input,select{font:inherit}.wrap{max-width:1080px;margin:auto;padding:26px 22px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}.mark{display:grid;place-items:center;width:42px;height:42px;background:var(--green);color:white;border-radius:14px;font-size:22px}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 11px;background:#fff}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em}.hero h1{font-size:clamp(27px,4vw,39px);line-height:1.25;margin:7px 0 8px;letter-spacing:-.04em}.hero p{color:var(--muted);margin:0;font-size:14px}.hero-icon{font-size:64px;opacity:.85}.layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}.panel,.result{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.panel{padding:22px;position:sticky;top:16px}.section-title{font-size:15px;font-weight:800;margin:0 0 19px;display:flex;align-items:center;gap:9px}.num{display:grid;place-items:center;width:25px;height:25px;background:#edf3e8;color:var(--green);border-radius:8px;font-size:12px}.field{margin-bottom:21px}.field label{display:block;font-size:13px;font-weight:750;margin-bottom:9px}.hint{color:var(--muted);font-size:11px;font-weight:500;margin-left:5px}.countline{display:flex;align-items:center;justify-content:space-between}.count{font-size:26px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}.count small{font-size:13px;color:var(--muted);font-weight:600}.range{width:100%;accent-color:var(--green);cursor:pointer}.range-labels{display:flex;justify-content:space-between;color:#9aa49d;font-size:11px;margin-top:1px}.select,input[type=date]{width:100%;border:1px solid #dce3dc;border-radius:11px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}.select:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px #1e594718}.course-note{font-size:11px;color:var(--muted);margin:7px 0 0}.date-row{display:grid;grid-template-columns:1fr;gap:6px}.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 16px;font-weight:800;cursor:pointer;width:100%;transition:transform .15s,background .15s}.btn:hover{background:#164535;transform:translateY(-1px)}.btn.secondary{background:#edf2eb;color:var(--green);margin-top:9px}.right{display:grid;gap:17px}.result{padding:22px}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.result-head h2{font-size:17px;margin:0}.live{font-size:11px;color:var(--green);background:#edf5e9;padding:5px 9px;border-radius:30px;font-weight:750}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f6f8f4;border-radius:14px;padding:14px}.stat .label{font-size:11px;color:var(--muted);font-weight:700}.stat .value{font-size:22px;font-weight:850;margin-top:4px;letter-spacing:-.03em}.stat .sub{font-size:10px;color:var(--muted)}.deadline{margin-top:13px;border:1px solid #f0ddcb;background:#fffaf4;border-radius:14px;padding:15px;display:flex;gap:12px;align-items:flex-start}.deadline-icon{font-size:22px}.deadline strong{display:block;font-size:14px;color:#8d4b27}.deadline p{margin:3px 0 0;font-size:12px;color:#806b5b}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:420px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:750;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #f0f2ed;font-size:13px}tbody tr:last-child td{border-bottom:0}.ingredient{font-weight:750}.qty{font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}.unit{color:var(--muted);font-size:11px}.category{font-size:10px;padding:4px 7px;border-radius:6px;background:#f1f3ef;color:#68756c;white-space:nowrap}.footnote{font-size:11px;color:var(--muted);margin:14px 0 0;line-height:1.7}.tips{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tip{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;gap:10px}.tip-icon{font-size:19px}.tip strong{font-size:12px;display:block}.tip span{font-size:11px;color:var(--muted)}.footer{text-align:center;color:#9aa49d;font-size:10px;margin-top:26px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#203b30;color:white;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+@media(max-width:760px){.wrap{padding:18px 14px 40px}.top{margin-bottom:22px}.hero{align-items:center}.hero-icon{font-size:48px}.layout{grid-template-columns:1fr}.panel{position:static}.stats{gap:7px}.stat{padding:11px}.stat .value{font-size:19px}.result{padding:17px}.tips{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.tag{display:none}.tips{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark">膳</div><span>宴会仕込みナビ</span></div><span class="tag">飲食店向け・かんたん仕込み計算</span></header>
+<section class="hero"><div><div class="eyebrow">BANQUET PREP PLANNER</div><h1>宴会の仕込み、<br>もう迷わない。</h1><p>人数とコースを選ぶだけ。必要な食材量と発注期限をすぐに確認。</p></div><div class="hero-icon" aria-hidden="true">🍱</div></section>
+<main class="layout">
+<aside class="panel">
+<h2 class="section-title"><span class="num">01</span> 宴会内容を入力</h2>
+<div class="field"><div class="countline"><label for="guests">予約人数</label><output class="count" id="count">20<small> 名</small></output></div><input class="range" id="guests" type="range" min="4" max="100" step="1" value="20"><div class="range-labels"><span>4名</span><span>100名</span></div></div>
+<div class="field"><label for="course">コースを選択</label><select class="select" id="course"><option value="standard">季節の宴会コース（4,500円）</option><option value="premium">贅沢会席コース（6,000円）</option><option value="light">お手軽コース（3,500円）</option></select><p class="course-note" id="courseNote">全7品・お造り、焼き物、鍋物など</p></div>
+<div class="field"><label for="eventDate">宴会の日付</label><div class="date-row"><input id="eventDate" type="date"></div><p class="course-note">日付を入れると発注締切を自動計算します</p></div>
+<div class="field"><label for="buffer">予備分 <span class="hint">急な追加・ロス対策</span></label><div class="countline"><span style="font-size:12px;color:var(--muted)">上乗せ率</span><strong id="bufferValue" style="color:var(--green)">5%</strong></div><input class="range" id="buffer" type="range" min="0" max="20" step="1" value="5"><div class="range-labels"><span>0%</span><span>20%</span></div></div>
+<button class="btn" id="recalc" type="button">仕込み量を計算する　→</button><button class="btn secondary" id="reset" type="button">入力をリセット</button>
+</aside>
+<div class="right">
+<section class="result">
+<div class="result-head"><h2>宴会準備サマリー</h2><span class="live">● リアルタイム更新</span></div>
+<div class="stats"><div class="stat"><div class="label">予約人数</div><div class="value" id="sumGuests">20名</div><div class="sub">予備分を含む量で計算</div></div><div class="stat"><div class="label">コース単価</div><div class="value" id="sumPrice">¥4,500</div><div class="sub">税込・目安</div></div><div class="stat"><div class="label">仕込み食材</div><div class="value" id="sumItems">10品目</div><div class="sub">主要食材の合計</div></div></div>
+<div class="deadline"><div class="deadline-icon">⏰</div><div><strong id="deadlineTitle">発注締切：日付を選択してください</strong><p id="deadlineText">宴会日の3日前・正午を目安に設定しています。卸業者ごとの締切を必ず確認してください。</p></div></div>
+</section>
+<section class="result">
+<div class="result-head"><h2>食材ごとの仕込み目安</h2><span class="live">予備分込み</span></div>
+<div class="table-wrap"><table><thead><tr><th>食材</th><th>用途</th><th>1名あたり</th><th>必要量</th></tr></thead><tbody id="ingredients"></tbody></table></div>
+<p class="footnote">※ 数量は一般的な宴会メニューを想定した試算値です。仕入れ規格・レシピ・歩留まり・季節により調整してください。野菜・魚介類は可食部の目安です。</p>
+</section>
+<section class="result">
+<div class="result-head"><h2>仕込み・発注の確認ポイント</h2></div>
+<div class="tips"><div class="tip"><div class="tip-icon">📦</div><div><strong>在庫を先にチェック</strong><span>乾物・調味料は店内在庫を差し引いて発注</span></div></div><div class="tip"><div class="tip-icon">☎️</div><div><strong>卸へ締切を確認</strong><span>休市日・配送曜日で前倒しになる場合あり</span></div></div><div class="tip"><div class="tip-icon">🔪</div><div><strong>前日までに下準備</strong><span>出汁・タレ・野菜の下処理を分けて段取り</span></div></div><div class="tip"><div class="tip-icon">➕</div><div><strong>変更人数を再計算</strong><span>人数変更があれば発注前にもう一度計算</span></div></div></div>
+</section>
+</div>
+</main>
+<footer class="footer">宴会仕込みナビ · ブラウザ内で動作します。入力内容は送信・保存されません。</footer>
+</div><div class="toast" id="toast" role="status">計算を更新しました</div>
+<script>
+const courses={
+ standard:{price:4500,note:"全7品・お造り、焼き物、鍋物など",items:[["鯛・旬魚","お造り",65,"g"],["鶏もも肉","焼き物",90,"g"],["豚肉","鍋物",100,"g"],["白菜","鍋物",120,"g"],["長ねぎ","鍋物",35,"g"],["豆腐","鍋物",70,"g"],["きのこ","鍋物",45,"g"],["米（生米）","ご飯",75,"g"],["季節の野菜","前菜・付合せ",55,"g"],["だし汁","鍋・椀物",220,"ml"]]},
+ premium:{price:6000,note:"全8品・上質なお造り、和牛、季節の逸品",items:[["鯛・旬魚","お造り",90,"g"],["まぐろ","お造り",45,"g"],["和牛","焼き物",100,"g"],["海老","焼き物",1.5,"尾"],["白菜","鍋物",100,"g"],["長ねぎ","鍋物",30,"g"],["きのこ","鍋物",50,"g"],["米（生米）","ご飯",80,"g"],["季節の野菜","前菜・付合せ",70,"g"],["だし汁","鍋・椀物",220,"ml"]]},
+ light:{price:3500,note:"全6品・定番のお造り、揚げ物、鍋物",items:[["サーモン","お造り",55,"g"],["鶏もも肉","揚げ物",80,"g"],["豚肉","鍋物",80,"g"],["キャベツ","鍋物",100,"g"],["もやし","鍋物",60,"g"],["豆腐","鍋物",60,"g"],["米（生米）","ご飯",70,"g"],["季節の野菜","前菜・付合せ",45,"g"],["だし汁","鍋・椀物",180,"ml"],["ポン酢","調味料",25,"ml"]]}
+};
+const $=id=>document.getElementById(id);
+const guests=$("guests"),buffer=$("buffer"),course=$("course"),date=$("eventDate");
+const fmt=n=>Math.round(n).toLocaleString("ja-JP");
+function amount(n,unit){if(unit==="尾")return fmt(n)+"尾";if(unit==="ml"&&n>=1000)return (n/1000).toFixed(1)+"L";if(unit==="g"&&n>=1000)return (n/1000).toFixed(2)+"kg";return fmt(n)+unit}
+function render(showToast=false){
+ const people=+guests.value,extra=+buffer.value,recipe=courses[course.value],total=people*(1+extra/100);
+ $("count").innerHTML=people+'<small> 名</small>';$("bufferValue").textContent=extra+"%";$("courseNote").textContent=recipe.note;
+ $("sumGuests").textContent=people+"名";$("sumPrice").textContent="¥"+recipe.price.toLocaleString("ja-JP");$("sumItems").textContent=recipe.items.length+"品目";
+ $("ingredients").innerHTML=recipe.items.map(([name,use,per,unit])=>'<tr><td class="ingredient">'+name+'</td><td><span class="category">'+use+'</span></td><td>'+per+unit+'</td><td class="qty">'+amount(per*total,unit)+'</td></tr>').join("");
+ updateDeadline();
+ if(showToast){$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1600)}
+}
+function updateDeadline(){
+ if(!date.value){$("deadlineTitle").textContent="発注締切：日付を選択してください";$("deadlineText").textContent="宴会日の3日前・正午を目安に設定しています。卸業者ごとの締切を必ず確認してください。";return}
+ const event=new Date(date.value+"T12:00:00");const deadline=new Date(event);deadline.setDate(deadline.getDate()-3);
+ const fmtDate=d=>d.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"});
+ const now=new Date();const diff=Math.ceil((new Date(deadline.getFullYear(),deadline.getMonth(),deadline.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+ $("deadlineTitle").textContent="発注締切目安："+fmtDate(deadline)+" 12:00";
+ $("deadlineText").textContent=diff<0?"目安の締切を過ぎています。至急、卸業者へ追加発注が可能か確認してください。":diff===0?"締切日です。正午までに発注できるか、卸業者へ至急確認してください。":"宴会日（"+fmtDate(event)+"）の3日前です。休業日・配送条件による前倒しにご注意ください。";
+}
+guests.addEventListener("input",()=>render());buffer.addEventListener("input",()=>render());course.addEventListener("change",()=>render());date.addEventListener("change",()=>render(true));
+$("recalc").addEventListener("click",()=>render(true));
+$("reset").addEventListener("click",()=>{guests.value=20;buffer.value=5;course.value="standard";date.value="";render(true)});
+const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);date.min=localToday;
+render();
+</script>
+</body>
+</html>
